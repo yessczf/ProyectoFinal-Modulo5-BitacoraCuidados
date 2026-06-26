@@ -1,0 +1,29 @@
+gato:
+  nombre: "Mochi"
+  raza: "Mestizo"
+  fechaNacimiento: "2022-05-10"
+  color: "Naranja y blanco"
+  sexo: "Macho (esterilizado)"
+  microchip: "985141000123456"
+  veterinaria: "Clínica Veterinaria San Roque"
+  veterinario: "Dra. Ana López"
+
+pesos:
+  - fecha: "2025-01-15"
+    peso: 4.2
+  - fecha: "2025-03-20"
+    peso: 4.3
+  - fecha: "2025-05-10"
+    peso: 4.5
+  - fecha: "2025-06-01"
+    peso: 4.4
+  - fecha: "2025-08-15"
+    peso: 4.6
+  - fecha: "2025-10-20"
+    peso: 4.5
+  - fecha: "2026-01-10"
+    peso: 4.4
+  - fecha: "2026-03-05"
+    peso: 4.4
+  - fecha: "2026-06-15"
+    peso: 4.5

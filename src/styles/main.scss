@@ -1,0 +1,315 @@
+@use 'variables' as *;
+
+@mixin flex($direction: row, $align: center, $justify: flex-start, $gap: 0) {
+  display: flex;
+  flex-direction: $direction;
+  align-items: $align;
+  justify-content: $justify;
+
+  @if $gap != 0 {
+    gap: $gap;
+  }
+}
+
+@mixin tarjeta($padding: $esp-xl) {
+  background: $color-blanco;
+  border-radius: $radio-md;
+  box-shadow: $sombra-md;
+  padding: $padding;
+}
+
+@mixin responsive($punto) {
+  @if $punto == sm { @media (max-width: $bp-sm) { @content; } }
+  @else if $punto == md { @media (max-width: $bp-md) { @content; } }
+  @else if $punto == lg { @media (max-width: $bp-lg) { @content; } }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $fuente;
+  font-size: $fuente-base;
+  background: $color-fondo;
+  color: $color-texto;
+  min-height: 100vh;
+  line-height: 1.6;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'header'
+    'nav'
+    'main'
+    'footer';
+  grid-template-rows: auto auto 1fr auto;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primario, $color-primario-d);
+  color: $color-blanco;
+  padding: $esp-lg $esp-xl;
+  box-shadow: $sombra-md;
+  grid-area: header;
+
+  &__marca {
+    @include flex(row, center, flex-start, $esp-md);
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  &__logo {
+    width: 100px;
+    height: 100px;
+    border-radius: $radio-full;
+    background: rgba($color-blanco, 0.6);
+    padding: $esp-xs;
+    flex-shrink: 0;
+  }
+
+  &__titulo {
+    font-size: $fuente-2xl;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+.nav {
+  background: $color-secundario;
+  @include flex(row, stretch, flex-start);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  grid-area: nav;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &__tab {
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    color: rgba($color-blanco, 0.65);
+    padding: $esp-md $esp-lg;
+    cursor: pointer;
+    font-size: $fuente-base;
+    font-family: $fuente;
+    white-space: nowrap;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      color: $color-blanco;
+      background: rgba($color-blanco, 0.05);
+    }
+
+    &--activo {
+      color: $color-primario;
+      border-bottom-color: $color-primario;
+      background: rgba($color-primario, 0.1);
+    }
+
+    @include responsive(sm) {
+      padding: $esp-sm $esp-md;
+      font-size: $fuente-sm;
+    }
+  }
+}
+
+.main {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: $esp-xl;
+  grid-area: main;
+
+  @include responsive(md) {
+    padding: $esp-lg $esp-md;
+  }
+
+  @include responsive(sm) {
+    padding: $esp-md;
+  }
+}
+
+.seccion {
+  display: none;
+  animation: fadeIn 0.25s ease;
+
+  &--activa {
+    display: block;
+  }
+
+  &__titulo {
+    font-size: $fuente-xl;
+    font-weight: 700;
+    color: $color-secundario;
+    margin-bottom: $esp-xl;
+    padding-left: $esp-md;
+    border-left: 4px solid $color-primario;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.perfil {
+  @include flex(row, flex-start, flex-start, $esp-xl);
+
+  @include responsive(md) {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  &__foto {
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  &__img {
+    width: 180px;
+    height: 180px;
+    border-radius: $radio-full;
+    border: 4px solid $color-primario;
+    background: $color-primario-cl;
+    padding: $esp-sm;
+    object-fit: cover;
+  }
+
+  &__tarjeta {
+    @include tarjeta;
+    flex: 1;
+    min-width: 0;
+  }
+
+  &__encabezado {
+    margin-bottom: $esp-lg;
+    padding-bottom: $esp-md;
+    border-bottom: 1px solid $color-borde;
+  }
+
+  &__nombre {
+    font-size: $fuente-2xl;
+    color: $color-primario;
+    font-weight: 700;
+  }
+
+  &__raza {
+    font-size: $fuente-lg;
+    color: $color-texto-s;
+    margin-top: $esp-xs;
+  }
+
+  &__detalles {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: $esp-md;
+
+    @include responsive(sm) {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+.detalle {
+  @include flex(column, flex-start, flex-start, $esp-xs);
+
+  &__etiqueta {
+    font-size: $fuente-sm;
+    color: $color-texto-s;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 600;
+  }
+
+  &__valor {
+    font-size: $fuente-base;
+    color: $color-texto;
+    font-weight: 500;
+  }
+}
+
+.resumen-peso {
+  margin-bottom: $esp-md;
+  color: $color-texto-s;
+
+  strong {
+    color: $color-primario-d;
+  }
+}
+
+.grafica-contenedor {
+  @include tarjeta;
+  position: relative;
+  width: 100%;
+  height: 400px;
+
+  @include responsive(md) {
+    height: 300px;
+  }
+}
+
+.tabla-contenedor {
+  @include tarjeta(0);
+  overflow-x: auto;
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: $esp-md $esp-lg;
+    text-align: left;
+    border-bottom: 1px solid $color-borde;
+
+    @include responsive(sm) {
+      padding: $esp-sm $esp-md;
+      font-size: $fuente-sm;
+    }
+  }
+
+  th {
+    background: $color-secundario-cl;
+    color: $color-secundario;
+    font-size: $fuente-sm;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  tr {
+    transition: background 0.15s ease;
+
+    &:hover td {
+      background: $color-primario-cl;
+    }
+
+    &:last-child td {
+      border-bottom: none;
+    }
+  }
+}
+
+.footer {
+  background: $color-secundario;
+  color: rgba($color-blanco, 0.65);
+  text-align: center;
+  padding: $esp-lg $esp-xl;
+  font-size: $fuente-sm;
+  line-height: 1.8;
+  grid-area: footer;
+}

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Bitácora de cuidados</title>
+    <script defer src="bundle.js"></script></head>
+    <body>
+
+    
+        <!-- HEADER -->
+        <header class="header">
+            <div class="header__marca">
+                <img class="header__logo" id="logoImg" src="">
+                <div>
+                    <h1 class="header__titulo">Bitácora de cuidados</h1>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVEGACIÓN -->
+        <nav class="nav"> <!-- TODO: quitar aria -->
+            <button class="nav__tab nav__tab--activo" data-seccion="perfil">🐱 Perfil</button>
+            <button class="nav__tab" data-seccion="peso">⚖️ Peso</button>
+            <button class="nav__tab" data-seccion="historial" >📋 Historial</button>
+        </nav>
+
+        <main class="main">
+            <!-- SECCIÓN: PERFIL -->
+            <section id="perfil" class="seccion seccion--activa">
+                <h2 class="seccion__titulo">Perfil del paciente</h2>
+
+                <div class="perfil">
+                    <div class="perfil__foto">
+                        <img class="perfil__img" id="catImg" src="">
+                    </div>
+
+                    <div class="perfil__tarjeta">
+                        <div class="perfil__encabezado">
+                            <h2 id="cat-nombre" class="perfil__nombre"></h2>
+                            <p  id="cat-raza"   class="perfil__raza"></p>
+                        </div>
+
+                        <div class="perfil__detalles">
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Edad</span>
+                                <span class="detalle__valor" id="cat-edad"></span>
+                            </div>
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Fecha de nacimiento</span>
+                                <span class="detalle__valor" id="cat-nacimiento"></span>
+                            </div>
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Color</span>
+                                <span class="detalle__valor" id="cat-color"></span>
+                            </div>
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Sexo</span>
+                                <span class="detalle__valor" id="cat-sexo"></span>
+                            </div>
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Microchip</span>
+                                <span class="detalle__valor" id="cat-microchip"></span>
+                            </div>
+                            <div class="detalle">
+                                <span class="detalle__etiqueta">Clínica veterinaria</span>
+                                <span class="detalle__valor" id="cat-clinica"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: PESO -->
+            <section id="peso" class="seccion" >
+                <h2 class="seccion__titulo">Evolución de Peso</h2>
+                <p class="resumen-peso">Promedio histórico: <strong id="peso-promedio">—</strong></p>
+                <div class="grafica-contenedor">
+                    <canvas id="grafica-peso"></canvas>
+                </div>
+            </section>
+
+            <!-- SECCIÓN: HISTORIAL -->
+            <section id="historial" class="seccion">
+                <h2 class="seccion__titulo">Historial Médico</h2>
+                <div class="tabla-contenedor">
+                    <table class="tabla">
+                        <thead>
+                            <tr>
+                                <th scope="col">Fecha</th>
+                                <th scope="col">Tipo</th>
+                                <th scope="col">Descripción</th>
+                                <th scope="col">Veterinario/a</th>
+                                <th scope="col">Peso</th>
+                                <th scope="col">Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historial-tbody"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- ─── FOOTER ─── -->
+        <footer class="footer">
+            <p>Proyecto Final Módulo 5 - FRONTEND WEB DEVELOPER</p>
+            <p>Alumna: Yesenia Cruz F.</p>
+        </footer>
+
+    </body>
+</html>
